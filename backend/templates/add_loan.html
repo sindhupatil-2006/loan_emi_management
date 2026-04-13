@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Loan - Loan & EMI Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>💰 Loan & EMI Manager</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/loans">My Loans</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h2 class="page-title">Add New Loan</h2>
+
+            <div class="form-container">
+                <form id="loanForm" class="large-form">
+                    <div class="form-group">
+                        <label for="loanName">Loan Name/Description:</label>
+                        <input type="text" id="loanName" placeholder="e.g., Home Loan, Car Loan" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="principal">Loan Amount (Principal):</label>
+                        <input type="number" id="principal" placeholder="e.g., 500000" min="1" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="annualRate">Annual Interest Rate (%):</label>
+                        <input type="number" id="annualRate" placeholder="e.g., 8.5" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="months">Loan Tenure (Months):</label>
+                        <input type="number" id="months" placeholder="e.g., 60" min="1" step="1" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">Calculate & Add Loan</button>
+                </form>
+
+                <!-- EMI Calculation Results -->
+                <div id="emiResults" style="display:none;" class="emi-results">
+                    <h3>EMI Calculation Results</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <label>Monthly EMI:</label>
+                            <div class="result-value" id="emiAmount">₹0</div>
+                        </div>
+                        <div class="result-item">
+                            <label>Total Amount to Pay:</label>
+                            <div class="result-value" id="totalAmount">₹0</div>
+                        </div>
+                        <div class="result-item">
+                            <label>Total Interest:</label>
+                            <div class="result-value" id="totalInterest">₹0</div>
+                        </div>
+                        <div class="result-item">
+                            <label>Monthly Interest Rate:</label>
+                            <div class="result-value" id="monthlyRate">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>EMI Formula Used:</h4>
+                        <p>EMI = [P × R × (1+R)^N] / [(1+R)^N – 1]</p>
+                        <ul>
+                            <li>P = Principal (Loan Amount)</li>
+                            <li>R = Monthly Interest Rate</li>
+                            <li>N = Number of Months</li>
+                        </ul>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-success" onclick="confirmAddLoan()">✓ Confirm & Add Loan</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">↻ Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-links">
+                <a href="/loans" class="btn btn-secondary">📋 View All Loans</a>
+                <a href="/dashboard" class="btn btn-secondary">📊 Dashboard</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Loan & EMI Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAlert()">&times;</span>
+            <p id="alertMessage"></p>
+            <button onclick="closeAlert()" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/add_loan.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Loan & EMI Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>💰 Loan & EMI Manager</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/loans">My Loans</a></li>
+                <li><a href="/dashboard" class="active">Dashboard</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h2 class="page-title">Dashboard</h2>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Loans</div>
+                    <div class="stat-value" id="totalLoans">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Loans</div>
+                    <div class="stat-value" id="activeLoans">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-value" id="completedLoans">0</div>
+                </div>
+            </div>
+
+            <!-- Financial Statistics -->
+            <div class="financial-stats">
+                <h3>Financial Overview</h3>
+                <div class="stats-container">
+                    <div class="financial-stat">
+                        <label>Total Principal Borrowed</label>
+                        <div class="amount" id="totalPrincipal">₹0</div>
+                    </div>
+                    <div class="financial-stat">
+                        <label>Amount Paid</label>
+                        <div class="amount success" id="amountPaid">₹0</div>
+                    </div>
+                    <div class="financial-stat">
+                        <label>Amount Pending</label>
+                        <div class="amount pending" id="amountPending">₹0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-links">
+                <a href="/add-loan" class="btn btn-primary">➕ Add New Loan</a>
+                <a href="/loans" class="btn btn-secondary">📋 View All Loans</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Loan & EMI Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAlert()">&times;</span>
+            <p id="alertMessage"></p>
+            <button onclick="closeAlert()" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

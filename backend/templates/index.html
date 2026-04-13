@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan & EMI Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>💰 Loan & EMI Manager</h1>
+            </div>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="/" class="active">Home</a></li>
+                <li id="navLoans" style="display:none;"><a href="/loans">My Loans</a></li>
+                <li id="navDashboard" style="display:none;"><a href="/dashboard">Dashboard</a></li>
+                <li id="navLogout" style="display:none;"><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Login/Register Section -->
+        <section id="authSection" class="auth-section">
+            <div class="container">
+                <div class="auth-container">
+                    <!-- Login Form -->
+                    <div class="form-box" id="loginBox">
+                        <h2>Login</h2>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="loginEmail">Email:</label>
+                                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password:</label>
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                            <p class="form-toggle">Don't have an account? <a href="#" onclick="toggleForms()">Register</a></p>
+                        </form>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div class="form-box" id="registerBox" style="display:none;">
+                        <h2>Register</h2>
+                        <form id="registerForm">
+                            <div class="form-group">
+                                <label for="regUsername">Username:</label>
+                                <input type="text" id="regUsername" placeholder="Choose a username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regEmail">Email:</label>
+                                <input type="email" id="regEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="regPassword">Password:</label>
+                                <input type="password" id="regPassword" placeholder="Enter a password (min 4 chars)" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Register</button>
+                            <p class="form-toggle">Already have an account? <a href="#" onclick="toggleForms()">Login</a></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section (shown after login) -->
+        <section id="dashboardSection" style="display:none;" class="dashboard-section">
+            <div class="container">
+                <div class="welcome-box">
+                    <h2>Welcome, <span id="welcomeUsername"></span>! 👋</h2>
+                    <p>Manage your loans and EMI payments efficiently</p>
+                </div>
+
+                <div class="quick-actions">
+                    <a href="/dashboard" class="action-card">
+                        <div class="icon">📊</div>
+                        <h3>Dashboard</h3>
+                        <p>View statistics</p>
+                    </a>
+                    <a href="/add-loan" class="action-card">
+                        <div class="icon">➕</div>
+                        <h3>Add Loan</h3>
+                        <p>Create new loan</p>
+                    </a>
+                    <a href="/loans" class="action-card">
+                        <div class="icon">📋</div>
+                        <h3>My Loans</h3>
+                        <p>View all loans</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Loan & EMI Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Alert/Message Modal -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAlert()">&times;</span>
+            <p id="alertMessage"></p>
+            <button onclick="closeAlert()" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

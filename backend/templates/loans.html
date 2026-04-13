@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Loans - Loan & EMI Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>💰 Loan & EMI Manager</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/loans" class="active">My Loans</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <h2 class="page-title">My Loans</h2>
+
+            <!-- Quick Action -->
+            <div class="quick-links">
+                <a href="/add-loan" class="btn btn-primary">➕ Add New Loan</a>
+            </div>
+
+            <!-- Loans List -->
+            <div id="loansContainer" class="loans-container">
+                <!-- Loans will be loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <p>📭 No loans found. <a href="/add-loan">Add a new loan</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Loan & EMI Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Loan Details Modal -->
+    <div id="loanModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeLoanModal()">&times;</span>
+            <div id="loanModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2>Mark EMI as Paid</h2>
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label>Current EMI Count:</label>
+                    <p id="currentEmiCount" style="font-size: 1.2em; font-weight: bold;">0</p>
+                </div>
+                <div class="form-group">
+                    <label for="emiCount">Number of EMIs to Mark as Paid:</label>
+                    <input type="number" id="emiCount" min="1" max="10" value="1" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">✓ Confirm Payment</button>
+                    <button type="button" class="btn btn-secondary" onclick="closePaymentModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAlert()">&times;</span>
+            <p id="alertMessage"></p>
+            <button onclick="closeAlert()" class="btn btn-primary">OK</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/loans.js') }}"></script>
+</body>
+</html>

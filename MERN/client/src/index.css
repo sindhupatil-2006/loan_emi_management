@@ -1,0 +1,395 @@
+:root {
+  --bg: #0f172a;
+  --card: rgba(15, 23, 42, 0.92);
+  --surface: #111827;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-dark: #0ea5e9;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(circle at top, rgba(56, 189, 248, 0.16), transparent 25%),
+    linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  color: var(--text);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 15%),
+    radial-gradient(circle at 85% 45%, rgba(134, 239, 172, 0.12), transparent 18%);
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+  backdrop-filter: blur(16px);
+  background: rgba(15, 23, 42, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.nav-brand {
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav-link,
+.nav-btn {
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-btn:hover,
+.nav-link.active {
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--primary);
+}
+
+.nav-btn {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: transparent;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.auth-page,
+.dashboard-page,
+.loan-page {
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card,
+.loan-card,
+.loan-form-card,
+.table-card,
+.dashboard-hero,
+.stat-card {
+  background: var(--card);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 28px;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.18);
+}
+
+.auth-card,
+.loan-form-card,
+.table-card {
+  width: min(100%, 760px);
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.auth-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  min-height: 520px;
+}
+
+.auth-hero,
+.auth-body,
+.dashboard-hero,
+.loan-card,
+.loan-form-card {
+  padding: 32px;
+}
+
+.auth-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(14, 165, 233, 0.18));
+}
+
+.auth-login-hero {
+  align-items: flex-end;
+}
+
+.hero-image,
+.dashboard-hero-image,
+.loan-hero-image {
+  width: 100%;
+  max-width: 320px;
+  filter: drop-shadow(0 24px 80px rgba(15, 23, 42, 0.17));
+}
+
+.hero-small {
+  max-width: 280px;
+}
+
+.auth-body h2,
+.loan-card-copy h2,
+.dashboard-hero h2,
+.loan-form-card h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: clamp(1.8rem, 2.2vw, 2.5rem);
+}
+
+.subtitle,
+.helper-text,
+.auth-body p,
+.dashboard-hero p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}
+
+.btn,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover,
+.nav-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.24);
+}
+
+.error {
+  color: var(--danger);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.helper-text {
+  margin-top: 18px;
+}
+
+.auth-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dashboard-hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.card-glow {
+  background: rgba(15, 23, 42, 0.92);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.stat-card {
+  padding: 24px;
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 2.2rem;
+}
+
+.stat-paid {
+  border-top: 4px solid var(--success);
+}
+
+.stat-unpaid {
+  border-top: 4px solid var(--warning);
+}
+
+.dashboard-actions {
+  margin-bottom: 18px;
+}
+
+.table-card {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 720px;
+}
+
+.table th,
+.table td {
+  padding: 16px 18px;
+  text-align: left;
+}
+
+.table thead th {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+
+.table tbody tr {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.table td {
+  color: var(--text);
+}
+
+.loan-page {
+  gap: 32px;
+  flex-direction: column;
+  width: 100%;
+}
+
+.loan-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  padding: 32px;
+}
+
+.loan-card-copy {
+  max-width: 520px;
+}
+
+.loan-form-card {
+  padding: 32px;
+}
+
+.emi-preview {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  padding: 18px 20px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+.emi-preview p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.emi-preview strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.9rem;
+}
+
+@media (max-width: 900px) {
+  .auth-card,
+  .dashboard-hero,
+  .loan-card {
+    grid-template-columns: 1fr;
+  }
+
+  .table {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 20px 18px 60px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .auth-card,
+  .loan-form-card,
+  .table-card {
+    border-radius: 22px;
+  }
+}
